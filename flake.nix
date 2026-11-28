@@ -42,6 +42,11 @@
       url = "git+https://github.com/leogouveia/gspotify.git?ref=main";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # rishabh-pkgs = {
+    #   url = "github:Rishabh5321/custom-packages-flake";
+    # };
+
     nix-updater = {
       url = "github:leogouveia/nix-updater";
       inputs.nixpkgs.follows = "nixpkgs";

@@ -17,17 +17,33 @@
       "com.github.marktext.marktext"
       "be.alexandervanhee.gradia"
       "io.github.tobagin.karere"
+      "io.github.diegoivan.pdf_metadata_editor"
+      "md.obsidian.Obsidian"
 
       # Multimídia
       "io.github.celluloid_player.Celluloid"
       "de.haeckerfelix.Fragments"
       "com.spotify.Client"
+      "com.stremio.Stremio"
+      "com.stremio.Service"
+      "org.nickvision.tubeconverter"
+      # "org.gnome.Lollypop"
+      "io.bassi.Amberol"
+      "org.mixxx.Mixxx"
+      "app.rufin.rufin"
 
       # Gerenciamento
       "com.github.tchx84.Flatseal"
       "com.ranfdev.DistroShelf"
       "org.gnome.World.PikaBackup"
+      "org.gnome.World.Secrets"
+      "app.drey.Warp"
 
+      # Development
+      "ai.lmstudio.lm-studio"
+      "com.jeffser.Alpaca"
+      "com.getpostman.Postman"
+      "studio.planetpeanut.Bobby"
     ];
 
     uninstallUnmanaged = false;
