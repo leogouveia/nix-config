@@ -109,6 +109,10 @@ in
     initContent = ''
       # Configuração personalizada do Zsh
       [[ -f ~/.p10k.zsh ]] && source ~/.p10k.zsh
+      hmup() {
+        nix flake update --flake ~/nix-config --refresh "$@" &&
+          home-manager switch --flake ~/nix-config
+      }
     '';
   };
 
@@ -133,6 +137,10 @@ in
           --name "$argv[1]" \
           --image "$argv[2]" \
           --home "$HOME/Distrobox/$argv[1]"
+      '';
+      hmup = ''
+        nix flake update --flake ~/nix-config --refresh $argv
+        and home-manager switch --flake ~/nix-config
       '';
     };
   };
