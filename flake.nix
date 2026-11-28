@@ -39,7 +39,7 @@
     ghostty-pkgs.url = "github:ghostty-org/ghostty";
 
     gspotify-lab = {
-      url = "github:leogouveia/gspotify/main";
+      url = "git+https://github.com/leogouveia/gspotify.git?ref=main";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nix-updater = {
