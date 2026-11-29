@@ -31,6 +31,7 @@
       "io.bassi.Amberol"
       "org.mixxx.Mixxx"
       "app.rufin.rufin"
+      "org.kde.kdenlive"
 
       # Gerenciamento
       "com.github.tchx84.Flatseal"
