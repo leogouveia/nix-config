@@ -44,6 +44,7 @@
       "com.jeffser.Alpaca"
       "com.getpostman.Postman"
       "studio.planetpeanut.Bobby"
+      "io.podman_desktop.PodmanDesktop"
     ];
 
     uninstallUnmanaged = false;
