@@ -15,6 +15,7 @@
     ./modules/fhs-compat.nix
     ./modules/fonts.nix
     ./modules/plymouth.nix
+    ./modules/podman.nix
   ];
 
   # Permitir pacotes proprietários
@@ -325,15 +326,6 @@
   services.flatpak.enable = true;
   programs.nix-ld.enable = true;
   programs.git.enable = true;
-
-  virtualisation.podman = {
-    enable = true;
-    dockerCompat = true;
-
-    defaultNetwork.settings = {
-      dns_enabled = true;
-    };
-  };
 
   # Integração NVIDIA com containers
   hardware.nvidia-container-toolkit = {
