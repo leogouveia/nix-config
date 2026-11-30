@@ -12,7 +12,15 @@
     resources
     file-roller
     rclone
-    insync
+    (insync.override {
+      buildFHSEnv = args: buildFHSEnv (args // {
+        # The GTK 3 file chooser needs its GSettings schemas inside the FHS environment.
+        profile = (args.profile or "") + ''
+
+          export XDG_DATA_DIRS="${glib.getSchemaDataDirPath gtk3}:$XDG_DATA_DIRS"
+        '';
+      });
+    })
     gnome-tweaks
     inputs.artcraft-pkgs.packages.${pkgs.stdenv.hostPlatform.system}.photocraft
     distrobox
