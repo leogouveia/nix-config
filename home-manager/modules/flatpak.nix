@@ -33,6 +33,15 @@
       "app.rufin.rufin"
       "org.kde.kdenlive"
       "fr.handbrake.ghb"
+      "page.codeberg.grinka.Transition"
+      "org.mediaharbor.MediaHarbor"
+      "re.fossplant.songrec"
+      "org.gnome.EasyTAG"
+      "net.fhannenheim.musicfetch"
+      "org.gnome.Platform//51"
+      "org.gnome.Sdk//51"
+      "org.soundconverter.SoundConverter"
+      "io.github.masakk1.press"
 
       # Gerenciamento
       "com.github.tchx84.Flatseal"
@@ -66,6 +75,15 @@
       Environment = {
         WAYLAND_DISPLAY = "";
         XDG_SESSION_TYPE = "";
+      };
+    };
+
+    # O runtime do Convey precisa de um locale UTF-8 para iniciar o WebKit.
+    overrides.settings."net.donnybeelo.Convey".Environment.LC_ALL = "C.UTF-8";
+
+    overrides.settings."org.soundconverter.SoundConverter" = {
+      Environment = {
+        LC_ALL = "C.UTF-8";
       };
     };
 
