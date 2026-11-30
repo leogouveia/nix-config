@@ -32,6 +32,7 @@
       "org.mixxx.Mixxx"
       "app.rufin.rufin"
       "org.kde.kdenlive"
+      "fr.handbrake.ghb"
 
       # Gerenciamento
       "com.github.tchx84.Flatseal"
