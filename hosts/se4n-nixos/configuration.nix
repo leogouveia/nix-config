@@ -226,6 +226,7 @@
       "wheel"
       "libvirtd"
       "kvm"
+      "i2c"
     ]; # Enable ‘sudo’ for the user.
     shell = pkgs.fish;
   };
@@ -360,5 +361,7 @@
 
   # Suporte gráfico para aplicativos de 32 bits
   hardware.graphics.enable32Bit = true;
+
+  hardware.i2c.enable = true;
 
 }
