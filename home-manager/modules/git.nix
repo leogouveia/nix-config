@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 
 {
   programs.git = {
@@ -7,22 +7,29 @@
     settings = {
       user = {
         name = "Leonardo de Albuquerque Gouveia";
-        email = "leogouv@gmail.com";
+        email = "dev@leogouveia.com";
+        signingkey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMFGnQHEifnSQ2qjDF2e0sHcjcOQUAeu4D8oy1o7bHsg";
       };
 
       init.defaultBranch = "main";
 
-      user.signingkey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMFGnQHEifnSQ2qjDF2e0sHcjcOQUAeu4D8oy1o7bHsg";
-
       gpg = {
         format = "ssh";
-        ssh.program = "${pkgs._1password-gui}/bin/op-ssh-sign";
+        ssh = {
+          program = "${pkgs._1password-gui}/bin/op-ssh-sign";
+          allowedSignersFile = "${config.xdg.configHome}/git/allowed_signers";
+        };
       };
 
       commit.gpgsign = true;
       tag.gpgsign = true;
     };
   };
+
+  # Assinantes confiáveis para verificação local
+  xdg.configFile."git/allowed_signers".text = ''
+    dev@leogouveia.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMFGnQHEifnSQ2qjDF2e0sHcjcOQUAeu4D8oy1o7bHsg
+  '';
 
   programs.ssh = {
     enable = true;
@@ -54,12 +61,15 @@
 
   programs.gh = {
     enable = true;
+
     settings = {
       git_protocol = "ssh";
     };
   };
 
+  # Configuração do agente SSH do 1Password
   xdg.configFile."1Password/ssh/agent.toml".text = ''
+    # GitHub Authentication
     [[ssh-keys]]
     item = "thtsysqacs6n3ln6prpy2xgfoe"
     vault = "2yqmvubyvgxe7u5sd6vyhc2bzi"
