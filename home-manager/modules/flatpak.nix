@@ -1,4 +1,4 @@
-{ config, ... }:
+{ config, pkgs, ... }:
 
 {
 
@@ -78,8 +78,15 @@
       };
     };
 
-    # O runtime do Convey precisa de um locale UTF-8 para iniciar o WebKit.
-    overrides.settings."net.donnybeelo.Convey".Environment.LC_ALL = "C.UTF-8";
+    overrides.settings."net.donnybeelo.Convey" = {
+      # O tema Papirus do perfil Nix não está nos caminhos padrão do Flatpak.
+      Context.filesystems = [ "${pkgs.papirus-icon-theme}:ro" ];
+      Environment = {
+        # O runtime precisa de um locale UTF-8 para iniciar o WebKit.
+        LC_ALL = "C.UTF-8";
+        XDG_DATA_DIRS = "/app/share:/usr/share:/usr/share/runtime/share:/run/host/user-share:/run/host/share:${pkgs.papirus-icon-theme}/share";
+      };
+    };
 
     overrides.settings."org.soundconverter.SoundConverter" = {
       Environment = {
