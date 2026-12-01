@@ -1,4 +1,4 @@
-{ ... }:
+{ pkgs, ... }:
 
 {
   programs.git = {
@@ -11,6 +11,16 @@
       };
 
       init.defaultBranch = "main";
+
+      user.signingkey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMFGnQHEifnSQ2qjDF2e0sHcjcOQUAeu4D8oy1o7bHsg";
+
+      gpg = {
+        format = "ssh";
+        ssh.program = "${pkgs._1password-gui}/bin/op-ssh-sign";
+      };
+
+      commit.gpgsign = true;
+      tag.gpgsign = true;
     };
   };
 
@@ -52,6 +62,10 @@
   xdg.configFile."1Password/ssh/agent.toml".text = ''
     [[ssh-keys]]
     item = "thtsysqacs6n3ln6prpy2xgfoe"
+    vault = "2yqmvubyvgxe7u5sd6vyhc2bzi"
+    # GitHub Commit Signing
+    [[ssh-keys]]
+    item = "5gp7w2ogtc52nq2mcvtw2g6luu"
     vault = "2yqmvubyvgxe7u5sd6vyhc2bzi"
   '';
 }
