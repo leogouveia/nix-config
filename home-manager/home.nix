@@ -9,7 +9,6 @@
     ./modules/input.nix
     ./modules/langs.nix
     ./modules/gnome.nix
-    ./modules/terminals.nix
     ./modules/browsers.nix
     ./modules/apps.nix
     ./modules/multimedia.nix
@@ -17,6 +16,14 @@
     ./modules/nix-updater.nix
     ./modules/android.nix
     ./modules/development.nix
+    # Aliases, scripts, shells e integração dos terminais com a sessão gráfica.
+    ./modules/shell.nix
+    ./modules/scripts.nix
+    ./modules/fish.nix
+    ./modules/zsh.nix
+    ./modules/terminals.nix
+    ./modules/mime.nix
+    ./modules/nix-tools.nix
   ];
 
   home = {

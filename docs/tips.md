@@ -2,19 +2,13 @@
 
 ## Atualizar a grade de aplicativos do GNOME sem reiniciar a sessão
 
-Depois de instalar um aplicativo pelo Home Manager, Nix ou Flatpak, o lançador pode demorar para aparecer na grade do GNOME. Para provocar uma nova indexação dos arquivos `.desktop`, crie e remova um arquivo temporário no diretório local de aplicativos:
-
-```bash
-mkdir -p ~/.local/share/applications &&
-touch ~/.local/share/applications/.refresh.desktop &&
-rm ~/.local/share/applications/.refresh.desktop
-```
-
-Após aplicar a configuração do Home Manager, o mesmo comando fica disponível nos terminais pelo alias:
+Depois de instalar um aplicativo pelo Home Manager, Nix ou Flatpak, o lançador pode demorar para aparecer na grade do GNOME. Execute `appsrefresh` para provocar uma nova indexação dos arquivos `.desktop`.
 
 ```bash
 appsrefresh
 ```
+
+O comando está na [referência de comandos locais](comandos.md#aplicativos-e-containers), também disponível no terminal com `hmhelp`.
 
 O comando funciona para outros aplicativos gerenciados pelo Home Manager, desde que o arquivo `.desktop` esteja em um diretório que a sessão atual conheça por meio de `XDG_DATA_DIRS`.
 
