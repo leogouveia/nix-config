@@ -1,4 +1,9 @@
-{ config, pkgs, ... }:
+{
+  config,
+  pkgs,
+  inputs,
+  ...
+}:
 
 {
 
@@ -49,6 +54,7 @@
       "org.gnome.World.PikaBackup"
       "org.gnome.World.Secrets"
       "app.drey.Warp"
+      "it.mijorus.gearlever"
 
       # Development
       "ai.lmstudio.lm-studio"
@@ -56,6 +62,7 @@
       "com.getpostman.Postman"
       "studio.planetpeanut.Bobby"
       "io.podman_desktop.PodmanDesktop"
+
     ];
 
     uninstallUnmanaged = false;

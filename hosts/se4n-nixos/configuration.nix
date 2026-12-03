@@ -364,4 +364,9 @@
 
   hardware.i2c.enable = true;
 
+  programs.appimage = {
+    enable = true;
+    binfmt = true;
+  };
+
 }
