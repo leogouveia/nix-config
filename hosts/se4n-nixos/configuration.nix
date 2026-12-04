@@ -16,6 +16,7 @@
     ./modules/fonts.nix
     ./modules/plymouth.nix
     ./modules/podman.nix
+    ./modules/virtualbox.nix
   ];
 
   # Permitir pacotes proprietários
@@ -213,9 +214,7 @@
   # Virtualização
   virtualisation.libvirtd.enable = true; # virt-manager (+ dnsmasq)
   programs.virt-manager.enable = true; # virt-manager
-  # Lembrete: adicionar o usuário ao grupo "libvirtd" na etapa de usuários.
-  # APROVAÇÃO: VirtualBox (módulo próprio; conflita com KVM em uso simultâneo).
-  # virtualisation.virtualbox.host.enable = true;   # virtualbox, virtualbox-host-dkms
+  # VirtualBox: ver ./modules/virtualbox.nix
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.leogouveia = {
