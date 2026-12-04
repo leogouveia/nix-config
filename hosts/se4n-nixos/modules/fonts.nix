@@ -11,7 +11,7 @@
       dejavu_fonts
       liberation_ttf
       open-sans
-      ttf_bitstream_vera
+      ttf-bitstream-vera
 
       # ── Família Noto ────────────────────────────
       noto-fonts
