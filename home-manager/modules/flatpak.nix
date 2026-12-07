@@ -24,6 +24,7 @@
       "io.github.tobagin.karere"
       "io.github.diegoivan.pdf_metadata_editor"
       "md.obsidian.Obsidian"
+      "it.mijorus.smile"
 
       # Multimídia
       "io.github.celluloid_player.Celluloid"
@@ -32,6 +33,7 @@
       "com.stremio.Stremio"
       "com.stremio.Service"
       "org.nickvision.tubeconverter"
+
       # "org.gnome.Lollypop"
       "io.bassi.Amberol"
       "org.mixxx.Mixxx"

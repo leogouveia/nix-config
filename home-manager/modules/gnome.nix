@@ -2,10 +2,15 @@
   pkgs,
   inputs,
   unstablePkgs,
+  lib,
   ...
 }:
 
 {
+  imports = [
+    ./gnome/smile-extension.nix
+  ];
+
   programs.gnome-shell = {
     enable = true;
 
@@ -15,15 +20,15 @@
         package = unstablePkgs.gnomeExtensions.blur-my-shell;
       }
       { package = dash-to-dock; }
-      { package = emoji-copy; }
-      { package = gspotify; }
+      # { package = gspotify; }
       { package = kimpanel; }
       { package = panel-date-format; }
       { package = tiling-assistant; }
       { package = user-themes; }
-      {
-        package = inputs.gspotify-lab.packages.${pkgs.stdenv.hostPlatform.system}.default;
-      }
+      # {
+      #   package = inputs.gspotify-lab.packages.${pkgs.stdenv.hostPlatform.system}.default;
+      # }
+      { package = now-playing-card; }
     ];
   };
 
@@ -49,6 +54,8 @@
         always-show-log-out = true;
       };
 
+      # GNOME Shell — atalhos de teclado para funcionalidades do shell,
+      # como capturas de tela, visão geral de atividades e notificações.
       "org/gnome/shell/keybindings" = {
         show-screenshot-ui = [
           "Print"
@@ -76,6 +83,25 @@
       "org/gnome/Ptyxis" = {
         use-system-font = false;
         font-name = "MesloLGMDZ Nerd Font 12";
+      };
+
+      # IBus — desabilita os atalhos nativos do seletor de emojis.
+      "desktop/ibus/panel/emoji" = {
+        hotkey = lib.hm.gvariant.mkEmptyArray lib.hm.gvariant.type.string;
+      };
+
+      # GNOME Settings Daemon — atalhos globais de teclado.
+      "org/gnome/settings-daemon/plugins/media-keys" = {
+        custom-keybindings = [
+          "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/smile/"
+        ];
+      };
+
+      # Atalhos personalizados — Smile (seletor de emojis).
+      "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/smile" = {
+        name = "Smile";
+        command = "flatpak run it.mijorus.smile";
+        binding = "<Super>period";
       };
     };
   };
