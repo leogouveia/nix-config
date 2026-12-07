@@ -43,6 +43,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    smile-extension = {
+      url = "github:mijorus/smile-gnome-extension";
+      flake = false;
+    };
+
     # rishabh-pkgs = {
     #   url = "github:Rishabh5321/custom-packages-flake";
     # };
