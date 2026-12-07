@@ -47,6 +47,7 @@
       "org.gnome.Sdk//51"
       "org.soundconverter.SoundConverter"
       "io.github.masakk1.press"
+      "io.github.tntwise.REAL-Video-Enhancer"
 
       # Gerenciamento
       "com.github.tchx84.Flatseal"

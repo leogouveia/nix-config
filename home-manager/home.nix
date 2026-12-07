@@ -24,6 +24,7 @@
     ./modules/terminals.nix
     ./modules/mime.nix
     ./modules/nix-tools.nix
+    ./modules/wayland-shells.nix
   ];
 
   home = {

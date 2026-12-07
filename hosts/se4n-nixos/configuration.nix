@@ -17,6 +17,8 @@
     ./modules/plymouth.nix
     ./modules/podman.nix
     ./modules/virtualbox.nix
+    ./modules/keyboard.nix
+    ./modules/hyperland.nix
   ];
 
   # Permitir pacotes proprietários
@@ -119,11 +121,11 @@
     };
   };
 
-  # Teclado americano internacional com dead keys
-  services.xserver.xkb = {
-    layout = "us";
-    variant = "intl";
-  };
+  # # Teclado americano internacional com dead keys
+  # services.xserver.xkb = {
+  #   layout = "us";
+  #   variant = "intl";
+  # };
 
   # Console de texto (TTY)
   console = {
