@@ -9,6 +9,22 @@ let
   nixConfig = lib.escapeShellArg config.local.paths.nixConfig;
   distroboxHomes = lib.escapeShellArg config.local.paths.distroboxHomes;
   commandGuide = lib.escapeShellArg "${../../docs/comandos.md}";
+  nix-auth = pkgs.writeShellApplication {
+    name = "nix-auth";
+
+    runtimeInputs = [
+      pkgs.gh
+    ];
+
+    text = ''
+      token="$(gh auth token --hostname github.com)"
+
+      export NIX_CONFIG="''${NIX_CONFIG:-}
+      access-tokens = github.com=$token"
+
+      exec "$@"
+    '';
+  };
 in
 {
   # Instala os comandos no PATH para uso em qualquer shell.
@@ -24,6 +40,8 @@ in
 
     (pkgs.writeShellApplication {
       name = "hmup";
+      runtimeInputs = [ nix-auth ];
+
       text = ''
         if [[ $# -eq 1 && $1 == --help ]]; then
           printf '%s\n' 'Uso: hmup [input ...]' \
@@ -31,9 +49,11 @@ in
           exit 0
         fi
 
-        # O script encerra se a atualização falhar, antes de aplicar a configuração.
-        nix flake update --flake ${nixConfig} --refresh "$@"
-        exec home-manager switch --flake ${nixConfig}
+        # Atualiza os inputs com autenticação no GitHub.
+        nix-auth nix flake update --flake "${nixConfig}" --refresh "$@"
+
+        # Ativa a configuração somente se a atualização for bem-sucedida.
+        exec nix-auth home-manager switch --flake "${nixConfig}"
       '';
     })
 
@@ -76,5 +96,6 @@ in
         rm -- "$refresh_file"
       '';
     })
+
   ];
 }
