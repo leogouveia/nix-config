@@ -60,6 +60,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    boxxy.url = "github:boxxy-dev/boxxy";
+
     # rishabh-pkgs = {
     #   url = "github:Rishabh5321/custom-packages-flake";
     # };
