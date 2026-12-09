@@ -37,6 +37,8 @@
       # }
       { package = now-playing-card; }
       { package = inputs.paperwm.packages.${pkgs.stdenv.hostPlatform.system}.default; }
+
+      { package = unstablePkgs.gnomeExtensions.vicinae; }
     ];
   };
 
@@ -102,6 +104,7 @@
       "org/gnome/settings-daemon/plugins/media-keys" = {
         custom-keybindings = [
           "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/smile/"
+          "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/vicinae/"
         ];
       };
 
@@ -110,6 +113,18 @@
         name = "Smile";
         command = "flatpak run it.mijorus.smile";
         binding = "<Super>period";
+      };
+
+      # Atalhos personalizados — Vicinae (runner).
+      "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/vicinae" = {
+        name = "Vicinae";
+        command = "vicinae toggle";
+        binding = "<Super>space";
+      };
+
+      # <Super>space era utilizado como switch input source do keyboard
+      "org/gnome/desktop/wm/keybindings" = {
+        switch-input-source = [ ];
       };
     };
   };
