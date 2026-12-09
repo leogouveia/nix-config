@@ -25,6 +25,7 @@
     ./modules/mime.nix
     ./modules/nix-tools.nix
     ./modules/wayland-shells.nix
+    # ./modules/apps/vicinae.nix
   ];
 
   home = {
