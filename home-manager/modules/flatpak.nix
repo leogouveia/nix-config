@@ -25,6 +25,7 @@
       "io.github.diegoivan.pdf_metadata_editor"
       "md.obsidian.Obsidian"
       "it.mijorus.smile"
+      "com.github.tenderowl.frog"
 
       # Multimídia
       "io.github.celluloid_player.Celluloid"
@@ -98,10 +99,22 @@
       };
     };
 
+    overrides.settings."io.github.MedaiP90.RingoMusic" = {
+      # O Flatpak não consegue ler diretamente o tema Papirus do perfil Nix.
+      Context.filesystems = [ "${pkgs.papirus-icon-theme}:ro" ];
+      Environment.XDG_DATA_DIRS = "/app/share:/usr/share:/usr/share/runtime/share:/run/host/user-share:/run/host/share:${pkgs.papirus-icon-theme}/share";
+    };
+
     overrides.settings."org.soundconverter.SoundConverter" = {
       Environment = {
         LC_ALL = "C.UTF-8";
       };
+    };
+
+    overrides.settings."com.github.tenderowl.frog" = {
+      # O Flatpak não consegue ler diretamente o tema Papirus do perfil Nix.
+      Context.filesystems = [ "${pkgs.papirus-icon-theme}:ro" ];
+      Environment.XDG_DATA_DIRS = "/app/share:/usr/share:/usr/share/runtime/share:/run/host/user-share:/run/host/share:${pkgs.papirus-icon-theme}/share";
     };
 
     update.auto = {
