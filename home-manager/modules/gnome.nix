@@ -9,7 +9,14 @@
 {
   imports = [
     ./gnome/smile-extension.nix
+    inputs.paperguide.homeManagerModules.default
   ];
+
+  programs.paperguide = {
+    enable = true;
+    shortcut = "<Super><Alt>F1";
+    paperwmPackage = inputs.paperwm.packages.${pkgs.stdenv.hostPlatform.system}.default;
+  };
 
   programs.gnome-shell = {
     enable = true;
@@ -29,6 +36,7 @@
       #   package = inputs.gspotify-lab.packages.${pkgs.stdenv.hostPlatform.system}.default;
       # }
       { package = now-playing-card; }
+      { package = inputs.paperwm.packages.${pkgs.stdenv.hostPlatform.system}.default; }
     ];
   };
 

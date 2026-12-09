@@ -48,6 +48,13 @@
       flake = false;
     };
 
+    paperguide.url = "path:/home/leogouveia/Projects/gnome/paperguide";
+
+    paperwm = {
+      url = "github:paperwm/PaperWM/v51.0.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # rishabh-pkgs = {
     #   url = "github:Rishabh5321/custom-packages-flake";
     # };
