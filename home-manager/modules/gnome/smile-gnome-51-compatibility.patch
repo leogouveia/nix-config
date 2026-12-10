@@ -1,5 +1,5 @@
 diff --git a/extension.js b/extension.js
-index f67a555..c263673 100644
+index f67a555..2afa62a 100644
 --- a/extension.js
 +++ b/extension.js
 @@ -41,8 +41,9 @@ export default class SmileExtension extends Extension {
@@ -38,7 +38,7 @@ index f67a555..c263673 100644
              });
 
              this.timeouts.push(t1, t2);
-@@ -79,7 +84,11 @@ export default class SmileExtension extends Extension {
+@@ -79,7 +84,10 @@ export default class SmileExtension extends Extension {
      onNewWindowCreated(window) {
          if (window.get_gtk_application_id() === 'it.mijorus.smile'
              && window.get_title() === 'Smile') {
@@ -48,7 +48,7 @@ index f67a555..c263673 100644
 +            } else {
 +                window.raise_and_make_recent();
 +            }
-             window.make_above();
+-            window.make_above();
          }
      }
 diff --git a/metadata.json b/metadata.json
