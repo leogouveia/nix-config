@@ -1,9 +1,11 @@
 { pkgs, inputs, ... }:
 
 {
-  home.packages = [
-    pkgs.ptyxis
-    inputs.boxxy.packages.${pkgs.stdenv.hostPlatform.system}.default
+  home.packages = with pkgs; [
+    ptyxis
+    fd
+    bat
+    inputs.boxxy.packages.${stdenv.hostPlatform.system}.default
   ];
 
   # O yadm gerencia ~/.config/ghostty/config.ghostty.
