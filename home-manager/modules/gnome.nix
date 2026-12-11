@@ -9,6 +9,7 @@
 {
   imports = [
     ./gnome/smile-extension.nix
+    ./gnome/tile-my-gnome.nix
     inputs.paperguide.homeManagerModules.default
   ];
 
