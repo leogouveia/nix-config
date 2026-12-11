@@ -62,6 +62,18 @@
 
     boxxy.url = "github:boxxy-dev/boxxy";
 
+    # Extensões complementares do Boxxy.
+    # As revisões efetivamente utilizadas ficam fixadas no flake.lock.
+    boxxy-gnome-companion = {
+      url = "github:boxxy-dev/gnome-shell-boxxy-companion";
+      flake = false;
+    };
+
+    boxxy-gnome-mcp = {
+      url = "github:boxxy-dev/gnome-mcp-server";
+      flake = false;
+    };
+
     # rishabh-pkgs = {
     #   url = "github:Rishabh5321/custom-packages-flake";
     # };

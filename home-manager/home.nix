@@ -26,6 +26,7 @@
     ./modules/nix-tools.nix
     ./modules/wayland-shells.nix
     ./modules/apps/vicinae.nix
+    ./modules/gnome/boxxy.nix
   ];
 
   home = {

@@ -148,6 +148,38 @@
         "type": "github"
       }
     },
+    "boxxy-gnome-companion": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796495269,
+        "narHash": "sha256-oM5gCmuashTHSL6pBRUm+rrZupyivEs8pXcn0Fjg4m4=",
+        "owner": "boxxy-dev",
+        "repo": "gnome-shell-boxxy-companion",
+        "rev": "0d55495544a2ca5c76db20db8eedb78095fc881a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "boxxy-dev",
+        "repo": "gnome-shell-boxxy-companion",
+        "type": "github"
+      }
+    },
+    "boxxy-gnome-mcp": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796206412,
+        "narHash": "sha256-5B5wb1SGqtT5tX9Uy1bjjQ8T6OMHwi+eZ9KkNBX1zHA=",
+        "owner": "boxxy-dev",
+        "repo": "gnome-mcp-server",
+        "rev": "86a1b420e94300e956932579a4885c8dae65a143",
+        "type": "github"
+      },
+      "original": {
+        "owner": "boxxy-dev",
+        "repo": "gnome-mcp-server",
+        "type": "github"
+      }
+    },
     "chatgpt-desktop": {
       "inputs": {
         "nixpkgs": "nixpkgs_3"
@@ -564,6 +596,8 @@
         "android-nixpkgs": "android-nixpkgs",
         "artcraft-pkgs": "artcraft-pkgs",
         "boxxy": "boxxy",
+        "boxxy-gnome-companion": "boxxy-gnome-companion",
+        "boxxy-gnome-mcp": "boxxy-gnome-mcp",
         "chatgpt-desktop": "chatgpt-desktop",
         "claude-desktop": "claude-desktop",
         "ghostty-pkgs": "ghostty-pkgs",
