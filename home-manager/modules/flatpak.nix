@@ -71,6 +71,22 @@
 
     uninstallUnmanaged = false;
 
+    # A sessão niri aponta XCOMPOSEFILE para ~/.config/niri/input/Compose, que
+    # contém o ç de acento agudo + c. A sandbox não enxerga o HOME, então sem
+    # este acesso o Flatpak volta à tabela padrão e produz "ć".
+    #
+    # O runtime org.freedesktop.Platform (Spotify, ONLYOFFICE) não traz tema de
+    # cursor: apps X11 nele ignoram XCURSOR_THEME=Adwaita e usam o cursor do X.
+    # O Flatpak não monta /nix, então expõe só o Adwaita do Nix. /usr/share/icons
+    # vem antes para os runtimes GNOME continuarem usando o próprio.
+    overrides.settings.global = {
+      Context.filesystems = [
+        "xdg-config/niri/input:ro"
+        "${pkgs.adwaita-icon-theme}/share/icons:ro"
+      ];
+      Environment.XCURSOR_PATH = "/usr/share/icons:${pkgs.adwaita-icon-theme}/share/icons";
+    };
+
     overrides.settings."com.spotify.Client" = {
       Context = {
         sockets = [
