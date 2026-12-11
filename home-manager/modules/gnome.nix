@@ -107,6 +107,7 @@
         custom-keybindings = [
           "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/smile/"
           "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/vicinae/"
+          "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/keyhint/"
         ];
       };
 
@@ -122,6 +123,12 @@
         name = "Vicinae";
         command = "vicinae toggle";
         binding = "<Super>space";
+      };
+
+      "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/keyhint" = {
+        name = "KeyHint";
+        command = lib.getExe (pkgs.callPackage ../packages/keyhint.nix { });
+        binding = "<Control>F1";
       };
 
       # <Super>space era utilizado como switch input source do keyboard

@@ -31,5 +31,6 @@
     distrobox
     ddcutil
     ddcui
+    (callPackage ../packages/keyhint.nix { })
   ];
 }
