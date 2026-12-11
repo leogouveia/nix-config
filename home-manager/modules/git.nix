@@ -43,11 +43,11 @@
       oracle = {
         HostName = "150.136.210.86";
         User = "ubuntu";
-        # Manter o arquivo privado legado como opção até validar o 1Password.
-        IdentityFile = [
-          "~/.ssh/id_ed25519_oracle.pub"
-          "~/.ssh/id_ed25519_oracle"
-        ];
+
+        # Seleciona a chave pública cujo par privado está no 1Password.
+        # Não é necessário manter uma chave privada no sistema de arquivos.
+        IdentityFile = "~/.ssh/oci.pub";
+
         IdentitiesOnly = true;
       };
 
@@ -58,6 +58,11 @@
   # Chave pública da "GitHub SSH" do 1Password (não é segredo)
   home.file.".ssh/github.pub".text =
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPX5g6MxbipbOQoQ60GVT1AtZ6EkFV20UAXgSzwZ/H1L";
+
+  # Pública da chave OCI; a privada permanece no 1Password.
+  home.file.".ssh/oci.pub".text = ''
+    ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPSf9oO9EXWeGchv+E/gnhufKHYqdwicLbeOnZgfw9nu
+  '';
 
   programs.gh = {
     enable = true;
@@ -76,6 +81,10 @@
     # GitHub Commit Signing
     [[ssh-keys]]
     item = "5gp7w2ogtc52nq2mcvtw2g6luu"
+    vault = "2yqmvubyvgxe7u5sd6vyhc2bzi"
+    # Autenticação na VM OCI.
+    [[ssh-keys]]
+    item = "7ingo2n43dhybmf4frdpal4rmu"
     vault = "2yqmvubyvgxe7u5sd6vyhc2bzi"
   '';
 }
