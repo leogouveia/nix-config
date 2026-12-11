@@ -614,7 +614,8 @@
         "vscode-pkgs": "vscode-pkgs",
         "vscodium-pkgs": "vscodium-pkgs",
         "zed-pkgs": "zed-pkgs",
-        "zen-browser": "zen-browser"
+        "zen-browser": "zen-browser",
+        "multi-monitors-bar": "multi-monitors-bar"
       }
     },
     "smile-extension": {
@@ -876,6 +877,22 @@
       "original": {
         "owner": "jcollie",
         "repo": "zon2nix",
+        "type": "github"
+      }
+    },
+    "multi-monitors-bar": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796366294,
+        "narHash": "sha256-2ArPSOdD5MZMmDDY1u80PncKlVTrEHv11U7q/pKRVCE=",
+        "owner": "FrederykAbryan",
+        "repo": "multi-monitors-bar_fapv2",
+        "rev": "863c05dd9cf15c6df184aae56cf19e0b8df3a465",
+        "type": "github"
+      },
+      "original": {
+        "owner": "FrederykAbryan",
+        "repo": "multi-monitors-bar_fapv2",
         "type": "github"
       }
     }

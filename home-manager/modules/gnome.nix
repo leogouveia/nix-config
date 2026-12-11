@@ -10,6 +10,7 @@
   imports = [
     ./gnome/smile-extension.nix
     ./gnome/tile-my-gnome.nix
+    ./gnome/multi-monitors-bar.nix
     inputs.paperguide.homeManagerModules.default
   ];
 

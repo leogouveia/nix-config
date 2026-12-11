@@ -48,6 +48,11 @@
       flake = false;
     };
 
+    multi-monitors-bar = {
+      url = "github:FrederykAbryan/multi-monitors-bar_fapv2";
+      flake = false;
+    };
+
     paperguide.url = "path:/home/leogouveia/Projects/gnome/paperguide";
 
     paperwm = {
