@@ -18,6 +18,7 @@
     ./modules/virtualbox.nix # VirtualBox
     ./modules/keyboard.nix # layout de teclado US internacional com ç
     ./modules/hyperland.nix # sessão Hyprland, selecionável no GDM
+    ./modules/niri.nix # sessão niri, selecionável no GDM
   ];
 
   # Permitir pacotes proprietários
