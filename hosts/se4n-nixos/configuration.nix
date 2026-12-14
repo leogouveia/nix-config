@@ -24,6 +24,11 @@
   # Permitir pacotes proprietários
   nixpkgs.config.allowUnfree = true;
 
+  services.espanso = {
+    enable = true;
+    package = pkgs.espanso-wayland;
+  };
+
   # Opções de montagem dos subvolumes Btrfs.
   #   - compress=zstd: comprime os dados de forma transparente.
   #   - noatime: não grava a data de acesso a cada leitura, evitando escritas.
