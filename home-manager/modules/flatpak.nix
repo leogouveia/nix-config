@@ -34,6 +34,7 @@
       "com.stremio.Stremio"
       "com.stremio.Service"
       "org.nickvision.tubeconverter"
+      "ca.edestcroix.Recordbox"
 
       # "org.gnome.Lollypop"
       "io.bassi.Amberol"
