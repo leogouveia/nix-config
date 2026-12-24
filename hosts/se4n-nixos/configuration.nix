@@ -314,9 +314,43 @@
     enable = true;
 
     libraries = with pkgs; [
+      glib
       # Fornece libglib-2.0, libgobject-2.0 e libgio-2.0.
       # Necessária para iniciar o GNOME MCP Server baixado pelo Boxxy.
-      glib
+      # Security and cryptography
+      nspr
+      nss
+
+      # GTK and accessibility
+      gtk3
+      at-spi2-core
+      at-spi2-atk
+      cairo
+      pango
+
+      # Desktop integration
+      cups
+      dbus
+      expat
+
+      # X11 and window management
+      libx11
+      libxcomposite
+      libxdamage
+      libxext
+      libxfixes
+      libxrandr
+      libxcb
+      libxkbcommon
+
+      # Graphics
+      libgbm
+
+      # Audio
+      alsa-lib
+
+      # Graphics and hardware acceleration
+      libglvnd
     ];
   };
 
