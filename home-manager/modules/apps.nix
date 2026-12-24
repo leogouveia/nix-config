@@ -31,6 +31,7 @@
     distrobox
     ddcutil
     ddcui
+    inputs.arcmd.packages.${pkgs.system}.default
     (callPackage ../packages/keyhint.nix { })
   ];
 }

@@ -83,6 +83,10 @@
     #   url = "github:Rishabh5321/custom-packages-flake";
     # };
     #
+    arcmd = {
+      url = "github:leogouveia/arcmd-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     nix-updater = {
       url = "github:leogouveia/nix-updater";
