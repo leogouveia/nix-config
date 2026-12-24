@@ -21,6 +21,9 @@
     ez = "SUDO_EDITOR='zeditor --wait' sudoedit";
     ec = "SUDO_EDITOR='code --wait' sudoedit";
 
+    ghpub = "gh repo create --public --source=. --remote=origin --push";
+    ghpriv = "gh repo create --private --source=. --remote=origin --push";
+
     # Atualiza somente as instalações Flatpak do usuário.
     fpupdate = "flatpak update --user";
   };
