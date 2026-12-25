@@ -134,6 +134,8 @@
       Environment.XDG_DATA_DIRS = "/app/share:/usr/share:/usr/share/runtime/share:/run/host/user-share:/run/host/share:${pkgs.papirus-icon-theme}/share";
     };
 
+    overrides.settings."com.stremio.Stremio".Environment.LC_ALL = "C.UTF-8";
+
     update.auto = {
       enable = true;
       onCalendar = "weekly";
