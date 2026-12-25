@@ -31,6 +31,14 @@
     distrobox
     ddcutil
     ddcui
+    discord
+    (varia.overrideAttrs (old: {
+      # D-Bus activation can run without the Home Manager profile in PATH.
+      postFixup = (old.postFixup or "") + ''
+        substituteInPlace "$out/share/dbus-1/services/io.github.giantpinkrobots.varia.service" \
+          --replace-fail 'Exec=varia' "Exec=$out/bin/varia"
+      '';
+    }))
     inputs.arcmd.packages.${pkgs.system}.default
     (callPackage ../packages/keyhint.nix { })
   ];
