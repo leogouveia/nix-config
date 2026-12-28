@@ -1,7 +1,6 @@
 {
   config,
   pkgs,
-  inputs,
   ...
 }:
 
@@ -11,6 +10,21 @@
     "${config.home.homeDirectory}/.local/share/flatpak/exports/share"
     "/var/lib/flatpak/exports/share"
   ];
+
+  # O CEF do Readest exibe uma janela vazia com aceleração de GPU nesta máquina.
+  xdg.dataFile."applications/com.bilingify.readest.desktop".text = ''
+    [Desktop Entry]
+    Type=Application
+    Name=Readest
+    Comment=Your online library
+    Icon=com.bilingify.readest
+    Categories=Office;
+    Terminal=false
+    StartupWMClass=readest
+    Exec=flatpak run --file-forwarding com.bilingify.readest --disable-gpu @@u %u @@
+    MimeType=application/epub+zip;application/x-mobipocket-ebook;application/vnd.amazon.ebook;application/vnd.amazon.mobi8-ebook;application/x-fictionbook+xml;application/vnd.comicbook+zip;application/pdf;text/plain;text/markdown;application/x-readest-books;x-scheme-handler/readest;x-scheme-handler/readest-onedrive;x-scheme-handler/com.googleusercontent.apps.209390247301-ctpmep68ppfa56r1b8tr35e4qi4p60kq;
+    X-Flatpak=com.bilingify.readest
+  '';
 
   services.flatpak = {
     enable = true;
@@ -26,6 +40,7 @@
       "md.obsidian.Obsidian"
       "it.mijorus.smile"
       "com.github.tenderowl.frog"
+      "com.bilingify.readest"
 
       # Multimídia
       "io.github.celluloid_player.Celluloid"

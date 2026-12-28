@@ -20,7 +20,7 @@ in
     nixbuild = "sudo nixos-rebuild build";
     nixswitch = "sudo nixos-rebuild switch";
     nixboot = "sudo nixos-rebuild boot";
-    nixupdate = "sudo nix-channel --update && sudo nixos-rebuild switch";
+    nixupdate = "sudo nix-channel --update && sudo nixos-rebuild boot";
 
     # O Home Manager usa o flake definido em local.paths.nixConfig.
     hmsyntax = "nix-instantiate --parse ${homeFile} > /dev/null";
