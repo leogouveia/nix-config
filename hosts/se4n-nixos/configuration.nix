@@ -83,6 +83,10 @@
       /Windows Boot Manager
           protocol: efi
           path: uuid(2c4e5de9-d219-444b-bbc2-5e9fe3ffe60d):/EFI/Microsoft/Boot/bootmgfw.efi
+
+      /Fedora
+          protocol: efi
+          path: uuid(55208c40-a4a8-40ba-943f-2b4053b465f9):/EFI/fedora/shimx64.efi
     '';
     # Pré-seleciona no menu a última entrada escolhida.
     extraConfig = ''
